@@ -185,10 +185,12 @@ $ docker compose up requirements mfr_requirements wb_requirements
 # DBのマイグレーション - 初回/DB定義変更時だけ必要
 $ docker compose run --rm web python3 manage.py migrate
 
-$ docker compose up -d assets admin_assets mfr wb wb_worker fakecas sharejs worker web api admin ember_osf_web
+$ docker compose up -d assets admin_assets wb wb_worker fakecas sharejs worker web api admin ember_osf_web mfr unoconv
 ```
 
 > https://github.com/RCOSDP/RDM-osf.io/blob/develop/README-docker-compose.md では preprints, registries の起動について紹介していますが、GRDMでは preprints, registries は提供しないため無視してください。
+
+ファイルのプレビューを利用しない場合は、`mfr`と`unoconv`を除外することができます。
 
 ### シンプルな構成で起動する
 
